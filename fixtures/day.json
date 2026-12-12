@@ -1,0 +1,155 @@
+{
+  "intake": [
+    [
+      "survey-coast",
+      "admin",
+      {
+        "coast": "west-reef",
+        "sector": "dune",
+        "west": -12,
+        "east": 15,
+        "low": -5,
+        "high": 8,
+        "daily_limit": 12
+      }
+    ],
+    [
+      "issue-tag",
+      "operator",
+      {
+        "tag": "drip69",
+        "coast": "west-reef",
+        "material": "polymer",
+        "batch": "p-44",
+        "pattern": "3 yellow rings"
+      }
+    ],
+    [
+      "file-sighting",
+      "operator",
+      {
+        "sighting": "note1",
+        "tag": "drip69",
+        "coast": "west-reef",
+        "sequence": 1,
+        "day": 4,
+        "x": 2,
+        "y": 3,
+        "certainty": 75,
+        "surveyor": "Isla"
+      }
+    ]
+  ],
+  "scenario": [
+    [
+      "02-locate",
+      "locate-drift-tag",
+      "viewer",
+      {
+        "lookup": "lookup-9",
+        "coast": "west-reef",
+        "prefix": "drip6",
+        "near_x": 2,
+        "near_y": 3,
+        "day": 4,
+        "radius": 5
+      },
+      200,
+      {
+        "reason": "located",
+        "through": 1
+      }
+    ],
+    [
+      "03-certify",
+      "certify-lookup",
+      "admin",
+      {
+        "lookup": "lookup-9",
+        "coast": "west-reef",
+        "prefix": "drip6",
+        "near_x": 2,
+        "near_y": 3,
+        "day": 4,
+        "radius": 5
+      },
+      200,
+      {
+        "lookup": "lookup-9"
+      }
+    ],
+    [
+      "correct",
+      "adjust-sighting",
+      "admin",
+      {
+        "correction": "am-corr",
+        "sighting": "note1",
+        "old_revision": 1,
+        "x": 5,
+        "y": 3,
+        "reason": "wind pushed buoy along raster"
+      },
+      200,
+      {
+        "old_revision": 1
+      }
+    ],
+    [
+      "receive-ahead",
+      "file-sighting",
+      "operator",
+      {
+        "sighting": "ahead",
+        "tag": "drip69",
+        "coast": "west-reef",
+        "sequence": 3,
+        "day": 4,
+        "x": 1,
+        "y": 3,
+        "certainty": 75,
+        "surveyor": "Isla"
+      },
+      200,
+      {
+        "sequence": 3
+      }
+    ],
+    [
+      "04-gap",
+      "locate-drift-tag",
+      "viewer",
+      {
+        "lookup": "lookup-9",
+        "coast": "west-reef",
+        "prefix": "drip6",
+        "near_x": 2,
+        "near_y": 3,
+        "day": 4,
+        "radius": 5
+      },
+      200,
+      {
+        "reason": "sequence_gap"
+      }
+    ],
+    [
+      "05-no-certificate",
+      "certify-lookup",
+      "admin",
+      {
+        "lookup": "repeat",
+        "coast": "west-reef",
+        "prefix": "drip6",
+        "near_x": 2,
+        "near_y": 3,
+        "day": 4,
+        "radius": 5
+      },
+      409,
+      {
+        "error": "uncertain_drift"
+      }
+    ]
+  ]
+}
